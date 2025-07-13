@@ -1,0 +1,62 @@
+[controls]
+openrecipesmenu=Open Recipes Menu
+openitemsmenu=Open Items Menu
+
+[ui]
+searchmodtip=Search Mod / Vanilla
+allitemsfilter=All Items
+matitemsfilter=Material Items
+weapon-meleeitemsfilter=Melee Weapons
+weapon-rangeitemsfilter=Range Weapons
+weapon-magicitemsfilter=Magic Weapons
+weapon-summonitemsfilter=Summon Weapons
+weapon-otheritemsfilter=Other Weapons
+toolitemsfilter=Tool Items
+armoritemsfilter=Armor Items
+cosmeticitemsfilter=Cosmetic Items
+trinketitemsfilter=Trinket Items
+mountitemsfilter=Mount Items
+arrowitemsfilter=Arrow Items
+bulletitemsfilter=Bullet Items
+seeditemsfilter=Seed Items
+baititemsfilter=Bait Items
+fooditemsfilter=Food Items
+consumableitemsfilter=Consumable Items
+questitemsfilter=Quest Items
+miscitemsfilter=Misc Items
+objectitemsfilter=Object Items
+tileitemsfilter=Tile Items
+vinylitemsfilter=Vinyl Items
+
+recipes=Recipes
+items=Items
+mobs=Mobs
+biomes=Biomes
+
+unknownitem=Unknown Item
+unknownmob=Unknown Mob
+
+crafting=Crafting
+ingredients=Ingredients
+loot=Loot
+treasures=Treasures
+droppedby=Dropped by
+foundin=Found in
+
+health=Health
+armor=Armor
+speed=Speed
+damage=Damage
+knockback=Knockback
+collisiondamage=Collision Damage
+collisionknockback=Collision Knockback
+
+friendlymobs=Friendly Mobs
+hostilemobs=Hostile Mobs
+bosses=Bosses
+
+friendlymobsloot=Friendly Mobs Loot
+hostilemobsloot=Hostile Mobs Loot
+bossesloot=Bosses Loot
+
+nomobs=No Mobs found
