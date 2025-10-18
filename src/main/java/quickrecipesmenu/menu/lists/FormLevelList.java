@@ -10,6 +10,8 @@ import necesse.engine.localization.message.GameMessage;
 import necesse.engine.localization.message.StaticMessage;
 import necesse.engine.registries.ItemRegistry;
 import necesse.engine.registries.JournalRegistry;
+import necesse.engine.registries.ObjectRegistry;
+import necesse.engine.util.LevelIdentifier;
 import necesse.engine.window.GameWindow;
 import necesse.engine.window.WindowManager;
 import necesse.entity.mobs.PlayerMob;
@@ -97,17 +99,17 @@ public class FormLevelList extends FormGeneralGridList<FormLevelList.JournalEntr
             if(journalEntry.incursionBiome != null) {
                 journalEntry.incursionBiome.getTabletSprite().initDraw().draw(2, 2);
             } else if(journalEntry.biome != null) {
-                if(journalEntry.levelType == JournalRegistry.LevelType.OTHER) {
-                    GameTexture.fromFile(otherLevelTextures.getOrDefault(journalEntry.getStringID(), "biomes/" + journalEntry.biome.getStringID())).initDraw().draw(2, 2);
-                } else {
+                if(journalEntry.levelIdentifier == LevelIdentifier.CAVE_IDENTIFIER || journalEntry.levelIdentifier == LevelIdentifier.DEEP_CAVE_IDENTIFIER) {
                     GameTexture.fromFile("biomes/" + journalEntry.biome.getStringID()).initDraw().draw(2, 2);
-                    if(journalEntry.levelType == JournalRegistry.LevelType.CAVE) {
-                        Item item = ItemRegistry.getItem("ladderdown");
-                        item.getItemSprite(item.getDefaultItem(perspective, 1), perspective).initDraw().draw(10, 8);
-                    } else if(journalEntry.levelType == JournalRegistry.LevelType.DEEP_CAVE) {
-                        Item item = ItemRegistry.getItem("deepladderdown");
-                        item.getItemSprite(item.getDefaultItem(perspective, 1), perspective).initDraw().draw(10, 8);
+                    Item item;
+                    if(journalEntry.levelIdentifier == LevelIdentifier.CAVE_IDENTIFIER) {
+                        item = ItemRegistry.getItem("ladderdown");
+                    } else {
+                        item = ItemRegistry.getItem("deepladderdown");
                     }
+                    item.getItemSprite(item.getDefaultItem(perspective, 1), perspective).initDraw().draw(10, 8);
+                } else {
+                    GameTexture.fromFile(otherLevelTextures.getOrDefault(journalEntry.getStringID(), "biomes/" + journalEntry.biome.getStringID())).initDraw().draw(2, 2);
                 }
             }
         }
