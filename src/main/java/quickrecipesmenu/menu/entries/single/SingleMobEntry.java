@@ -93,15 +93,13 @@ public class SingleMobEntry extends MenuEntry {
             new MobLabelData("collisiondamage") {
                 @Override
                 public String getDisplayData(Mob mob) {
-                    GameDamage gameDamage = mob.getCollisionDamage(null);
-                    return gameDamage == null ? null : String.valueOf(gameDamage.damage);
+                    return null;
                 }
             },
             new MobLabelData("collisionknockback") {
                 @Override
                 public String getDisplayData(Mob mob) {
-                    GameDamage gameDamage = mob.getCollisionDamage(null);
-                    return gameDamage == null ? null : String.valueOf(gameDamage.damage);
+                    return null;
                 }
             }
     };

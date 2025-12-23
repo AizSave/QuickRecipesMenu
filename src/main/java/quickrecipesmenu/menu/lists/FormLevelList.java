@@ -10,6 +10,7 @@ import necesse.engine.localization.message.GameMessage;
 import necesse.engine.localization.message.StaticMessage;
 import necesse.engine.registries.ItemRegistry;
 import necesse.engine.registries.JournalRegistry;
+import necesse.engine.util.LevelIdentifier;
 import necesse.engine.window.GameWindow;
 import necesse.engine.window.WindowManager;
 import necesse.entity.mobs.PlayerMob;
@@ -89,22 +90,22 @@ public class FormLevelList extends FormGeneralGridList<FormLevelList.JournalEntr
             GameTexture slotTexture = this.isMouseOver(parent) ? Settings.UI.inventoryslot_small.highlighted : Settings.UI.inventoryslot_small.active;
             slotTexture.initDraw().color(color).draw(2, 2);
 
-            if(Objects.equals(journalEntry.getStringID(), "plainssurface")) {
+            if (Objects.equals(journalEntry.getStringID(), "plainssurface")) {
                 GameTexture.fromFile("biomes/plains").initDraw().draw(2, 2);
                 return;
             }
 
-            if(journalEntry.incursionBiome != null) {
+            if (journalEntry.incursionBiome != null) {
                 journalEntry.incursionBiome.getTabletSprite().initDraw().draw(2, 2);
-            } else if(journalEntry.biome != null) {
-                if(journalEntry.levelType == JournalRegistry.LevelType.OTHER) {
+            } else if (journalEntry.biome != null) {
+                if (journalEntry.levelIdentifier == LevelIdentifier.SURFACE_IDENTIFIER) {
                     GameTexture.fromFile(otherLevelTextures.getOrDefault(journalEntry.getStringID(), "biomes/" + journalEntry.biome.getStringID())).initDraw().draw(2, 2);
                 } else {
                     GameTexture.fromFile("biomes/" + journalEntry.biome.getStringID()).initDraw().draw(2, 2);
-                    if(journalEntry.levelType == JournalRegistry.LevelType.CAVE) {
+                    if (journalEntry.levelIdentifier == LevelIdentifier.CAVE_IDENTIFIER) {
                         Item item = ItemRegistry.getItem("ladderdown");
                         item.getItemSprite(item.getDefaultItem(perspective, 1), perspective).initDraw().draw(10, 8);
-                    } else if(journalEntry.levelType == JournalRegistry.LevelType.DEEP_CAVE) {
+                    } else if (journalEntry.levelIdentifier == LevelIdentifier.DEEP_CAVE_IDENTIFIER) {
                         Item item = ItemRegistry.getItem("deepladderdown");
                         item.getItemSprite(item.getDefaultItem(perspective, 1), perspective).initDraw().draw(10, 8);
                     }
@@ -127,12 +128,12 @@ public class FormLevelList extends FormGeneralGridList<FormLevelList.JournalEntr
     @Override
     protected void drawScrollButtons(TickManager tickManager) {
         HoverStateTextures buttonTextures = Settings.UI.button_navigate_vertical;
-        if(this.isHoveringTop) {
+        if (this.isHoveringTop) {
             GameTexture topTexture = buttonTextures.highlighted;
             Color topColor = Settings.UI.highlightElementColor;
             topTexture.initDraw().color(topColor).draw(this.getX() + this.width / 2 - topTexture.getWidth() / 2, this.getY() + 3);
         }
-        if(this.isHoveringBot) {
+        if (this.isHoveringBot) {
             GameTexture botTexture = buttonTextures.highlighted;
             Color botColor = Settings.UI.highlightElementColor;
             botTexture.initDraw().color(botColor).mirrorY().draw(this.getX() + this.width / 2 - botTexture.getWidth() / 2, this.getY() + this.height - 3 - botTexture.getHeight());

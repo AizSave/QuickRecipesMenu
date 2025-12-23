@@ -5,6 +5,7 @@ import necesse.engine.input.InputEvent;
 import necesse.engine.journal.JournalEntry;
 import necesse.engine.registries.ItemRegistry;
 import necesse.engine.registries.JournalRegistry;
+import necesse.engine.util.LevelIdentifier;
 import necesse.entity.mobs.PlayerMob;
 import necesse.gfx.forms.components.FormContentBox;
 import necesse.gfx.gameTexture.GameTexture;
@@ -31,17 +32,17 @@ public class ShowLevelComponent extends FormContentBox {
             return;
         }
 
-        if(journalEntry.incursionBiome != null) {
-            journalEntry.incursionBiome.getTabletSprite().initDraw().draw(4, 4);
-        } else if(journalEntry.biome != null) {
-            if(journalEntry.levelType == JournalRegistry.LevelType.OTHER) {
+        if (journalEntry.incursionBiome != null) {
+            journalEntry.incursionBiome.getTabletSprite().initDraw().draw(2, 2);
+        } else if (journalEntry.biome != null) {
+            if (journalEntry.levelIdentifier == LevelIdentifier.SURFACE_IDENTIFIER) {
                 GameTexture.fromFile(FormLevelList.otherLevelTextures.getOrDefault(journalEntry.getStringID(), "biomes/" + journalEntry.biome.getStringID())).initDraw().draw(2, 2);
             } else {
-                GameTexture.fromFile("biomes/" + journalEntry.biome.getStringID()).initDraw().draw(4, 4);
-                if(journalEntry.levelType == JournalRegistry.LevelType.CAVE) {
+                GameTexture.fromFile("biomes/" + journalEntry.biome.getStringID()).initDraw().draw(2, 2);
+                if (journalEntry.levelIdentifier == LevelIdentifier.CAVE_IDENTIFIER) {
                     Item item = ItemRegistry.getItem("ladderdown");
                     item.getItemSprite(item.getDefaultItem(perspective, 1), perspective).initDraw().draw(10, 8);
-                } else if(journalEntry.levelType == JournalRegistry.LevelType.DEEP_CAVE) {
+                } else if (journalEntry.levelIdentifier == LevelIdentifier.DEEP_CAVE_IDENTIFIER) {
                     Item item = ItemRegistry.getItem("deepladderdown");
                     item.getItemSprite(item.getDefaultItem(perspective, 1), perspective).initDraw().draw(10, 8);
                 }
