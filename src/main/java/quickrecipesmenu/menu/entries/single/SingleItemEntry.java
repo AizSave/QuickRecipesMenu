@@ -97,8 +97,8 @@ public class SingleItemEntry extends MenuEntry {
                                 }
 
                             }
-                        } else if(!ingredients.contains(ingredient.getDisplayItem())) {
-                            ingredients.add(ingredient.getDisplayItem());
+                        } else if(!ingredients.contains(ingredient.getDisplayItem(i -> true))) {
+                            ingredients.add(ingredient.getDisplayItem(i -> true));
                         }
                     }
                 }
